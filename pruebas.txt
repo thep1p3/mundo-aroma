@@ -1,0 +1,131 @@
+=============================================================
+  ARCHIVO DE CONSULTAS A INTELIGENCIA ARTIFICIAL
+  Asignatura: Programación Front End - TI3031
+  Evaluación Sumativa N°3
+=============================================================
+
+---------------------------------------------------------------
+ÁREA 1: ESTRUCTURACIÓN E IDENTIFICACIÓN DE COMPONENTES EN REACT
+---------------------------------------------------------------
+
+PROMPT 1:
+"Tengo una landing page de perfumes hecha en HTML, CSS y JavaScript vanilla.
+Necesito migrarla a React con Vite. ¿Cómo debo estructurar los componentes?
+¿Qué partes del HTML deberían convertirse en componentes separados?"
+
+RESPUESTA RESUMIDA DE LA IA:
+La IA recomendó dividir la página en componentes funcionales independientes:
+- OfertasBanner: banner de ofertas con animación CSS
+- Header: navegación principal con estado de usuario y carrito
+- Carrusel: componente con useState para el índice activo y useEffect para
+  el auto-avance automático
+- Productos: grilla de tarjetas de productos
+- Formularios: sección con tabs para Inscripción, Login y Contacto
+- CartPanel: panel lateral del carrito
+- ModalLogin: modal de inicio de sesión
+- Footer: pie de página
+
+La IA sugirió que el estado global (carrito, usuario, modales) se centralizara
+en App.jsx y se pasara hacia abajo mediante props.
+
+---------------------------------------------------------------
+
+PROMPT 2:
+"¿Cómo implemento un carrusel de imágenes en React usando solo hooks,
+sin manipular el DOM directamente? Necesito botones de anterior/siguiente
+y auto-avance cada 4 segundos que se pause al pasar el mouse."
+
+RESPUESTA RESUMIDA DE LA IA:
+La IA recomendó:
+- Usar useState para almacenar el índice activo (carruselIndex)
+- Usar useEffect para iniciar el intervalo de auto-avance al montar
+  el componente y limpiarlo al desmontar (return clearInterval)
+- Usar useRef para almacenar la referencia al intervalo sin causar
+  re-renders innecesarios
+- Aplicar el desplazamiento visual mediante style={{ transform }}
+  en lugar de manipular clases del DOM directamente
+
+---------------------------------------------------------------
+
+PROMPT 3:
+"¿Cuál es la mejor práctica para manejar formularios controlados en React?
+¿Cómo vinculo los label con los inputs correctamente en JSX?"
+
+RESPUESTA RESUMIDA DE LA IA:
+La IA indicó:
+- En JSX se usa htmlFor en lugar del atributo for de HTML
+- Cada input debe tener un id único que coincida con el htmlFor del label
+- Los formularios controlados usan value={estado} y onChange={handler}
+  para que React sea la única fuente de verdad del valor del input
+- Evitar referencias directas al DOM (document.getElementById) para
+  leer valores de formularios
+
+
+---------------------------------------------------------------
+ÁREA 2: PRÁCTICAS DE SEGURIDAD EN VALIDACIONES DE FORMULARIOS
+---------------------------------------------------------------
+
+PROMPT 4:
+"¿Qué buenas prácticas de seguridad debo aplicar en los formularios
+de una aplicación React para prevenir XSS e inyección de código?"
+
+RESPUESTA RESUMIDA DE LA IA:
+La IA recomendó las siguientes prácticas aplicadas en el proyecto:
+
+1. NUNCA usar dangerouslySetInnerHTML con datos ingresados por el usuario.
+   React escapa automáticamente el contenido insertado via JSX ({variable}),
+   lo que previene XSS de forma predeterminada.
+
+2. Validar en el cliente ANTES de procesar cualquier dato:
+   - Verificar que los campos no estén vacíos (trim() antes de validar)
+   - Validar formato de email con expresión regular:
+     /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+3. Sanitización: no concatenar directamente valores del usuario en
+   innerHTML ni en atributos href/src. En este proyecto todos los
+   datos se insertan via estado de React, nunca via DOM directo.
+
+4. Almacenamiento en localStorage: guardar solo datos necesarios y
+   nunca almacenar contraseñas en texto plano en producción. En este
+   proyecto se usa solo para demostración educativa.
+
+5. Manejo de errores visible para el usuario: mostrar mensajes de
+   error claros mediante estado de React (useState para errores),
+   nunca mediante alert() que puede ser bloqueado.
+
+---------------------------------------------------------------
+
+PROMPT 5:
+"¿Cómo debo organizar la validación de formularios en React para
+que sea reutilizable entre múltiples formularios?"
+
+RESPUESTA RESUMIDA DE LA IA:
+La IA sugirió crear un custom hook useForm que encapsule:
+- El estado de los valores de cada campo
+- El estado de los errores por campo
+- Las funciones de cambio (onChange handlers)
+- La función de reset al enviar exitosamente
+
+Esto evita duplicar lógica de validación entre los tres formularios
+(Inscripción, Login, Contacto) y sigue el principio DRY
+(Don't Repeat Yourself).
+
+Esta recomendación fue implementada en Formularios.jsx mediante
+la función interna useForm que centraliza el manejo de estado
+de valores y errores para cada panel de formulario.
+
+=============================================================
+
+PROMPT 6:
+ahora necesito que me hagas un icono de accesibilidad arriba a la derecha de mi pagina al lado del carrito a la derecha que cuando lo aprete me aparezca un modal para cambiar el tamaño de las letras y cambiarlo a modo claro y oscuro la pagina
+
+RESPUESTA DE LA IA:
+Aquí está el ZIP. Lo que se agregó:
+Ícono ♿ en el header — aparece justo a la derecha del carrito. Al hacer clic abre el modal de accesibilidad.
+Modal de accesibilidad con:
+
+Modo Claro / Oscuro — botones que cambian toda la paleta de colores de la página al instante
+Tamaño de texto — botones A− y A+ que van de 12px a 24px con una barra de progreso visual
+Restablecer — vuelve a los valores por defecto (modo oscuro, 16px)
+
+El modal aparece justo debajo del header en la esquina derecha, y se cierra haciendo clic fuera de él.
